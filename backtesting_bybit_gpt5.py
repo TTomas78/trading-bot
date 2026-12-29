@@ -52,6 +52,15 @@ def round_down_to_15min(dt_val):
     dt = dt.replace(minute=minute, second=0, microsecond=0)
     return dt.strftime("%Y-%m-%d %H:%M:%S")
 
+def round_down_to_1h(dt_val):
+    if isinstance(dt_val, (int, float)) or (isinstance(dt_val, str) and dt_val.isdigit()):
+        dt_int = int(dt_val)
+        dt = datetime.utcfromtimestamp(dt_int / 1000 if dt_int > 10**12 else dt_int)
+    else:
+        dt = datetime.strptime(str(dt_val), "%Y-%m-%d %H:%M:%S")
+    dt = dt.replace(minute=0, second=0, microsecond=0)
+    return dt.strftime("%Y-%m-%d %H:%M:%S")
+
 
 def _normalize_time_columns(df: pd.DataFrame):
     for c in ('open_time', 'start_time'):
@@ -63,9 +72,8 @@ def _normalize_time_columns(df: pd.DataFrame):
 def backtest_ema_strategy(
     main_df: pd.DataFrame,
     higher_df: pd.DataFrame,
-    lower_df: pd.DataFrame,
-    take_profit: float = 0.4,
-    stop_loss: float = 0.2,
+    take_profit: float = 0.5,
+    stop_loss: float = 0.25,
     require_retest: bool = True,
     debug: bool = False,
     mode: str = 'latest',           # 'latest' | 'recent' | 'historical' | 'latest_closed'
@@ -122,23 +130,43 @@ def backtest_ema_strategy(
 
     for i in indices:
         if i <= 0:
+            if debug: print(f"[{i}] índice no válido, continuando...")
             continue
+        print(f"[{i}] procesando...")
         row = main_df.iloc[i]
+        # print close price
+        print(f"[{i}] close price: {row['close']}")
         prev_row = main_df.iloc[i - 1]
 
         vals_now = [row['EMA_20'], row['EMA_50'], row['MA_200'], row['high'], row['low']]
         vals_prev = [prev_row['EMA_20'], prev_row['EMA_50']]
         if any(pd.isna(v) for v in vals_now + vals_prev):
+            if debug: print(f"[{i}] Valores NaN encontrados, continuando...")
             continue
 
         ema20 = row['EMA_20']
         ema50 = row['EMA_50']
         prev_ema20 = prev_row['EMA_20']
+        
+        # print (ema20 > ema50)
+        print(f"[{i}] ema20 > ema50: {ema20 > ema50}")
+        # print (prev_ema20 < ema20)
+        print(f"[{i}] prev_ema20 < ema20: {prev_ema20 < ema20}")
+
+        # print (ema20 < ema50)
+        print(f"[{i}] ema20 < ema50: {ema20 < ema50}")
+        # print (prev_ema20 > ema20)
+        print(f"[{i}] prev_ema20 > ema20: {prev_ema20 > ema20}")
 
         touched = (row['low'] <= ema20 <= row['high']) if require_retest else True
-        long_base = (ema20 > ema50) and (prev_ema20 <= ema20) and touched
-        short_base = (ema20 < ema50) and (prev_ema20 >= ema20) and touched
+
+        # ema 20
+        print(f"[{i}] ema20: {ema20}")
+        print(f"[{i}] touched: {touched}")
+        long_base = (ema20 > ema50) and touched
+        short_base = (ema20 < ema50) and touched
         if not (long_base or short_base):
+            if debug: print(f"[{i}] No es base de señal (L={long_base}, S={short_base}), continuando...")
             continue
 
         signal_time = row[ts_col_main]
@@ -147,7 +175,7 @@ def backtest_ema_strategy(
             if debug: print(f"[{signal_time}] descartada por anti-duplicado (last={last_signal_time})")
             continue
 
-        rounded_time = round_down_to_15min(signal_time)
+        rounded_time = round_down_to_1h(signal_time)
         if rounded_time not in higher_index.index:
             if debug: print(f"[{signal_time}] sin HTF {rounded_time}")
             continue
@@ -160,10 +188,10 @@ def backtest_ema_strategy(
         h_ema20 = h.get('EMA_20', h_ema50)
         h_ma200 = h['MA_200']
 
-        
+        prev_row_close = prev_row['close']
 
-        cond_htf_long = (h_ema50 > h_ma200) and (h_close > ema20)
-        cond_htf_short = (h_ema50 < h_ma200) and (h_close < ema20)
+        cond_htf_long = (h_ema20 > h_ema50) and (h_close > prev_row_close)
+        cond_htf_short = (h_ema20 < h_ema50) and (h_close < prev_row_close)
         proceed = (long_base and cond_htf_long) or (short_base and cond_htf_short)
 
         if debug:

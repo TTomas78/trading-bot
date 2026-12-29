@@ -86,10 +86,10 @@ def backtest_ema_strategy(
     debug=False,
     years=('2025'),
     scan_minutes_total=15,
-    max_fill_minutes=5,
+    max_fill_minutes=15,
     ambiguous_priority='sl',  # 'sl' (conservador) o 'tp'
-    second_touch_only=True,
-    exclude_touch_minute=True
+    second_touch_only=False,
+    exclude_touch_minute=False
 ):
     """
     Estrategia con validación de fill usando velas 1m.
@@ -216,8 +216,8 @@ def backtest_ema_strategy(
 
         # --- Entrada si no hay operación ---
         if operation is None:
-            long_base = (ema20 > ema50) and (prev_ema20 <= ema20) and touched
-            short_base = (ema20 < ema50) and (prev_ema20 >= ema20) and touched
+            long_base = (ema20 > ema50) and touched
+            short_base = (ema20 < ema50) and touched
             if debug:
                 print(f"[{row['open_time']}] Señal base -> long={long_base} short={short_base} touched={touched}")
 
@@ -230,9 +230,10 @@ def backtest_ema_strategy(
                     h_ema20 = h['EMA_20']
                     h_ema50 = h['EMA_50']
                     h_ema200 = h['MA_200']
-
-                    cond_htf_long = (h_ema50 > h_ema200) and (h_close > ema20)
-                    cond_htf_short = (h_ema50 < h_ema200) and (h_close < ema20)
+                    
+                    prev_row_close = prev_row['close']
+                    cond_htf_long = (h_ema20 > h_ema50) and (h_close > prev_row_close)
+                    cond_htf_short = (h_ema20 < h_ema50) and (h_close < prev_row_close)
                     proceed = (long_base and cond_htf_long) or (short_base and cond_htf_short)
 
                     if debug:

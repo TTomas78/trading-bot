@@ -137,9 +137,9 @@ if __name__ == "__main__":
             time.sleep(30)
 
         else:
-            min_5, min_15 = initialize()
+            hour_1, min_15 = initialize()
             print(f'Processing {datetime.datetime.now()}')
-            operation = backtest_ema_strategy(min_5, min_15)
+            operation = backtest_ema_strategy(hour_1, min_15)
             if operation is not None:
                 open_order_limit_tp_sl(
                     symbol="BTCUSDT",

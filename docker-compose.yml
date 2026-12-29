@@ -2,7 +2,7 @@ version: '3.8'
 services:
   bot-bybit:
     build: .
-    container_name: bot-bybit
+    container_name: bot-bybit-gian
     restart: always
     environment:
       - BYBIT_API_KEY=${BYBIT_API_KEY:?required}
@@ -11,4 +11,4 @@ services:
       - PYTHONUNBUFFERED=1
     volumes:
       - ./:/app
-    command: python bybit.py
+    command: python bybit_gian.py
