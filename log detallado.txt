@@ -1,0 +1,277 @@
+(venv) PS G:\trading-bot> python .\data_insights.py
+=== Operations Report ===
+Total operations: 1505
+Successful operations: 824, 54.75%
+Failed operations:     681, 45.25%
+=== Short Operations Report ===
+Total short operations: 714
+Successful short operations: 406, 56.86%
+Failed short operations:     308, 43.14%
+=== Long Operations Report ===
+Total long operations: 791
+Successful long operations: 418, 52.84%
+Failed long operations:     373, 47.16%
+Max loss streak: 7
+Max win streak:  12
+
+=== Wallet Simulation ===
+Initial balance: 1000.00 USD
+Final balance:   13873.99 USD
+Total PnL:       12873.99 USD (1287.40%)
+Max drawdown:    -85.98%
+Profit factor:   0.89
+
+--- Win Rates ---
+Win rate gross (price move): 54.75%
+Win rate net (after fees):   54.75%
+Expectancy net (USD):        8.55
+Expectancy net (R_net):      0.09 | Avg win R_net: 1.45  Avg loss R_net: -1.55
+
+--- Averages ---
+Average win:     140.94 USD | 0.40%
+Average loss:    -151.64 USD | -0.20%
+Expectancy/trade:8.55 USD (0.13%)
+Expectancy (R):  0.64 R  | Avg win R: 2.00  Avg loss R: -1.00
+
+--- Sizing & Fees ---
+Mode: Fixed notional | base_notional=50000.00 USD | risk_pct=10.00%
+Leverage: 50.0x  | Cap by margin: True  | Fee/side: 0.0006
+
+--- Fee Impact ---
+Gross win sum: 160190.10  Gross loss sum: -66621.83
+Gross net move (before fees): 93568.27
+Total fees: 80694.28  Fee drag % of gross net: 86.24%
+Profit Factor gross: 2.40  Profit Factor net: 0.89
+Wins gross: 824  Wins net: 824
+
+=== DIAGNÓSTICO ===
+Trades simulados (sim_df): 1505
+Wins (sim): 824 Losses (sim): 681
+Sum pnl (sim): 12873.987107925335 Final balance check: 12873.987107925326
+Total fees: 80694.2833525798 Fee/trade media: 53.61746402164771
+Notional stats -> min:15735.35 max:50000.00 mean:48743.15
+Ejemplo filas (primeras 3):
+          price    exit_price  ret_pct  notional  fees    pnl
+0  93668.822695  94043.497985    0.004   50000.0  55.0  145.0
+1  93945.162076  94320.942725    0.004   50000.0  55.0  145.0
+2  94034.527950  94410.666062    0.004   50000.0  55.0  145.0
+Gross win sum: 160190.09952225175 Gross loss sum: -66621.8290617466
+Net profit (calc): 12873.987107925335
+
+
+
+
+======================================================================================
+
+
+
+
+
+
+
+
+
+
+(venv) PS G:\trading-bot> python .\data_insights.py
+=== Operations Report ===
+Total operations: 1505
+Successful operations: 824, 54.75%
+Failed operations:     681, 45.25%
+=== Short Operations Report ===
+Total short operations: 714
+Successful short operations: 406, 56.86%
+Failed short operations:     308, 43.14%
+=== Long Operations Report ===
+Total long operations: 791
+Successful long operations: 418, 52.84%
+Failed long operations:     373, 47.16%
+Max loss streak: 7
+Max win streak:  12
+
+=== Wallet Simulation ===
+Initial balance: 100.00 USD
+Final balance:   205.66 USD
+Total PnL:       105.66 USD (105.66%)
+Max drawdown:    -3.57%
+Profit factor:   0.68
+
+--- Win Rates ---
+Win rate gross (price move): 54.75%
+Win rate net (after fees):   54.75%
+Expectancy net (USD):        0.07
+Expectancy net (R_net):      0.29 | Avg win R_net: 1.65  Avg loss R_net: -1.35
+
+--- Averages ---
+Average win:     0.40 USD | 0.40%
+Average loss:    -0.32 USD | -0.20%
+Expectancy/trade:0.07 USD (0.13%)
+Expectancy (R):  0.64 R  | Avg win R: 2.00  Avg loss R: -1.00
+
+--- Sizing & Fees ---
+Mode: Fixed notional | base_notional=120.00 USD | risk_pct=10.00%
+Leverage: 50.0x  | Cap by margin: True  | Fee/side: 0.0003
+
+--- Fee Impact ---
+Gross win sum: 395.52  Gross loss sum: -163.44
+Gross net move (before fees): 232.08
+Total fees: 126.42  Fee drag % of gross net: 54.47%
+Profit Factor gross: 2.42  Profit Factor net: 0.68
+Wins gross: 824  Wins net: 824
+
+=== DIAGNÓSTICO ===
+Trades simulados (sim_df): 1505
+Wins (sim): 824 Losses (sim): 681
+Sum pnl (sim): 105.6600000000004 Final balance check: 105.65999999999977
+Total fees: 126.41999999999996 Fee/trade media: 0.08399999999999998
+Notional stats -> min:120.00 max:120.00 mean:120.00
+Ejemplo filas (primeras 3):
+          price    exit_price  ret_pct  notional   fees    pnl
+0  93668.822695  94043.497985    0.004     120.0  0.084  0.396
+1  93945.162076  94320.942725    0.004     120.0  0.084  0.396
+2  94034.527950  94410.666062    0.004     120.0  0.084  0.396
+Gross win sum: 395.52000000000044 Gross loss sum: -163.44000000000003
+Net profit (calc): 105.6600000000004
+
+--- Edge Quality ---
+Fee round-trip pct: 0.0700%
+Avg abs move pct:   0.3095%
+Gross expectancy pct/trade: 0.1285%
+Net expectancy pct/trade:   0.0585%
+Trades |ret_pct| < fee cost: 0 (0.00%)
+
+
+
+
+
+
+
+
+
+================================================================================
+
+
+
+
+(venv) PS G:\trading-bot> python .\data_insights.py
+=== Operations Report ===
+Total operations: 1505
+Successful operations: 824, 54.75%
+Failed operations:     681, 45.25%
+=== Short Operations Report ===
+Total short operations: 714
+Successful short operations: 406, 56.86%
+Failed short operations:     308, 43.14%
+=== Long Operations Report ===
+Total long operations: 791
+Successful long operations: 418, 52.84%
+Failed long operations:     373, 47.16%
+Max loss streak: 7
+Max win streak:  12
+
+=== Wallet Simulation ===
+Initial balance: 100.00 USD
+Final balance:   1861.00 USD
+Total PnL:       1761.00 USD (1761.00%)
+Max drawdown:    -37.09%
+Profit factor:   0.68
+
+--- Win Rates ---
+Win rate gross (price move): 54.75%
+Win rate net (after fees):   54.75%
+Expectancy net (USD):        1.17
+Expectancy net (R_net):      0.29 | Avg win R_net: 1.65  Avg loss R_net: -1.35
+
+--- Averages ---
+Average win:     6.60 USD | 0.40%
+Average loss:    -5.40 USD | -0.20%
+Expectancy/trade:1.17 USD (0.13%)
+Expectancy (R):  0.64 R  | Avg win R: 2.00  Avg loss R: -1.00
+
+--- Sizing & Fees ---
+Mode: Fixed notional | base_notional=2000.00 USD | risk_pct=10.00%
+Leverage: 50.0x  | Cap by margin: True  | Fee/side: 0.0003
+
+--- Fee Impact ---
+Gross win sum: 6592.00  Gross loss sum: -2724.00
+Gross net move (before fees): 3868.00
+Total fees: 2107.00  Fee drag % of gross net: 54.47%
+Profit Factor gross: 2.42  Profit Factor net: 0.68
+Wins gross: 824  Wins net: 824
+
+=== DIAGNÓSTICO ===
+Trades simulados (sim_df): 1505
+Wins (sim): 824 Losses (sim): 681
+Sum pnl (sim): 1761.0000000000068 Final balance check: 1761.000000000014
+Total fees: 2107.0000000000005 Fee/trade media: 1.4000000000000004
+Notional stats -> min:2000.00 max:2000.00 mean:2000.00
+Ejemplo filas (primeras 3):
+          price    exit_price  ret_pct  notional  fees  pnl
+0  93668.822695  94043.497985    0.004    2000.0   1.4  6.6
+1  93945.162076  94320.942725    0.004    2000.0   1.4  6.6
+2  94034.527950  94410.666062    0.004    2000.0   1.4  6.6
+Gross win sum: 6592.000000000007 Gross loss sum: -2724.0000000000005
+Net profit (calc): 1761.0000000000068
+
+--- Edge Quality ---
+Fee round-trip pct: 0.0700%
+Avg abs move pct:   0.3095%
+Gross expectancy pct/trade: 0.1285%
+Net expectancy pct/trade:   0.0585%
+Trades |ret_pct| < fee cost: 0 (0.00%)
+
+
+
+==========================================================================
+
+
+
+
+
+=== DIAGNÓSTICO ===
+Trades simulados (sim_df): 355
+Wins (sim): 189 Losses (sim): 166
+Sum pnl (sim): 6811.499999999996 Final balance check: 6811.49999999999
+Total fees: 1668.5000000000005 Fee/trade media: 4.700000000000001
+Notional stats -> min:10000.00 max:10000.00 mean:10000.00
+Ejemplo filas (primeras 3):
+            price     exit_price  ret_pct  notional  fees   pnl
+0    93880.291510   93129.249178    0.008   10000.0   4.7  75.3
+1    93517.880091   93891.951612   -0.004   10000.0   4.7 -44.7
+2    96863.509795   97638.417874    0.008   10000.0   4.7  75.3
+3    96963.700732   96575.845930   -0.004   10000.0   4.7 -44.7
+4    96731.137364   97504.986463    0.008   10000.0   4.7  75.3
+5    98238.410983   97845.457339   -0.004   10000.0   4.7 -44.7
+6    98086.818703   97694.471428   -0.004   10000.0   4.7 -44.7
+7    99288.212156   98891.059307   -0.004   10000.0   4.7 -44.7
+8    99099.257046   99892.051102    0.008   10000.0   4.7  75.3
+9   101990.963951  101583.000095   -0.004   10000.0   4.7 -44.7
+10   94575.013407   93818.413300    0.008   10000.0   4.7  75.3
+11   94799.973326   94041.573539    0.008   10000.0   4.7  75.3
+12   93721.086977   92971.318281    0.008   10000.0   4.7  75.3
+13   93260.589912   92514.505193    0.008   10000.0   4.7  75.3
+14   94112.286673   94488.735820   -0.004   10000.0   4.7 -44.7
+             price     exit_price  ret_pct  notional  fees   pnl
+340  115078.369642  115538.683121   -0.004   10000.0   4.7 -44.7
+341  115318.794181  114396.243827    0.008   10000.0   4.7  75.3
+342  115299.871730  114377.472756    0.008   10000.0   4.7  75.3
+343  114035.768812  113123.482662    0.008   10000.0   4.7  75.3
+344  113860.131951  112949.250896    0.008   10000.0   4.7  75.3
+345  113225.302952  112319.500528    0.008   10000.0   4.7  75.3
+346  112831.290995  111928.640667    0.008   10000.0   4.7  75.3
+347  114495.061189  114953.041434   -0.004   10000.0   4.7 -44.7
+348  114433.213836  113517.748125    0.008   10000.0   4.7  75.3
+349  113846.790421  114302.177583   -0.004   10000.0   4.7 -44.7
+350  116355.109144  117285.950017    0.008   10000.0   4.7  75.3
+351  116609.563736  117542.440245    0.008   10000.0   4.7  75.3
+352  117837.778973  118780.481205    0.008   10000.0   4.7  75.3
+353  118638.698542  118164.143747   -0.004   10000.0   4.7 -44.7
+354   98220.229114   97827.348198   -0.004   10000.0   4.7 -44.7
+Gross win sum: 15120.000000000005 Gross loss sum: -6640.000000000009
+Net profit (calc): 6811.499999999996
+
+--- Edge Quality ---
+Fee round-trip pct: 0.0470%
+Avg abs move pct:   0.6130%
+Gross expectancy pct/trade: 0.2389%
+Net expectancy pct/trade:   0.1919%
+Trades |ret_pct| < fee cost: 0 (0.00%)

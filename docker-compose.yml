@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  bot-bybit:
+    build: .
+    container_name: bot-bybit
+    restart: always
+    environment:
+      - BYBIT_API_KEY=${BYBIT_API_KEY:?required}
+      - BYBIT_API_SECRET=${BYBIT_API_SECRET:?required}
+      - TZ=America/Argentina/Buenos_Aires
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/app
+    command: python bybit.py

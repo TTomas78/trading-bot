@@ -1,0 +1,7 @@
+*.csv
+__pycache__/
+.env
+.env.*
+__pycache__/
+*.pyc
+.git/
